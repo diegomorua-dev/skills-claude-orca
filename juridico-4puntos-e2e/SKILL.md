@@ -89,27 +89,115 @@ Automatiza las pruebas de los 4 puntos de corrección en CLM Convenios Jurídico
 3. Verifica que el campo de "Representante legal" muestre el nombre del representante capturado en el convenio (antes: guión).
 4. Captura: diálogo de firma autógrafa con representante visible.
 
-## Fase 5 – Carga de evidencias en Google Doc
+## Fase 5 – Generación de reporte y carga de evidencias en Google Drive
 
-1. Para cada captura exitosa, inserta en el Google Doc con estructura:
+### 5.1 – Actualizar documento de evidencias
+
+1. Para cada captura exitosa, inserta en el Google Doc existente (ID 1lbUe1Rn5pADjKb752JqUX-csk5_05o-nb9hd_mNdqss):
    - Punto N: [Título de la corrección]
    - Captura: [imagen o URL de la captura]
    - Estado: VERIFICADO ✓
 
-2. Si un punto falla o está bloqueado, registra:
+2. Si un punto falla o está bloqueado:
    - Punto N: [Título]
    - Estado: FALLA / BLOQUEADO
    - Motivo: [descripción]
 
-3. Al terminar, actualiza la fecha de ejecución en el doc.
+3. Actualiza la fecha y hora de ejecución.
+
+### 5.2 – Generar reporte formal de pruebas en Google Doc (nuevo)
+
+Crea un **documento nuevo en Drive** con estructura:
+
+**Nombre**: `Reporte Pruebas Jurídico DEV - {FECHA}_{HORA}`
+
+**Contenido**:
+
+```
+# Reporte de Pruebas QA — Jurídico DEV
+## Correcciones 4 Puntos
+
+**Fecha de ejecución**: {YYYY-MM-DD HH:MM AM/PM}
+**Ambiente**: DEV
+**Ejecutado por**: Sistema automatizado
+
+---
+
+## Resumen Ejecutivo
+
+- Total de puntos: 4
+- Verificados: {X}/4
+- Fallidos: {Y}/4
+- Bloqueados: {Z}/4
+- **Estado general**: {LISTO / LISTO CON OBSERVACIONES / NO LISTO}
+
+---
+
+## Punto 1: Rechazo de borrador con correo
+
+**Perfil**: Coordinador Jurídico
+**Estado**: {VERIFICADO / FALLA / BLOQUEADO}
+**Resultado**: [descripción del resultado]
+
+[CAPTURA 1 - Pantalla de rechazo]
+
+---
+
+## Punto 2: Pantalla de firmas — "Sin agentes registrados"
+
+**Perfil**: Abogado Jurídico
+**Estado**: {VERIFICADO / FALLA / BLOQUEADO}
+**Resultado**: [descripción del resultado]
+
+[CAPTURA 2 - Pantalla de firmas]
+
+---
+
+## Punto 3: Firma autógrafa con representante
+
+**Perfil**: Abogado Jurídico
+**Estado**: {VERIFICADO / FALLA / BLOQUEADO}
+**Resultado**: [descripción del resultado]
+
+[CAPTURA 3 - Diálogo de firma autógrafa]
+
+---
+
+## Punto 4: Fecha inválida (31/02/2027)
+
+**Perfil**: Oficina Jurídica
+**Estado**: {VERIFICADO / FALLA / BLOQUEADO}
+**Resultado**: [descripción del resultado]
+
+[CAPTURA 4 - Campo de fecha con validación]
+
+---
+
+## Hallazgos
+
+| Punto | Título | Severidad | Descripción | Pasos para reproducir |
+|-------|--------|-----------|-------------|----------------------|
+| ... | ... | ... | ... | ... |
+
+---
+
+## Recomendación
+
+[Descripción breve: si está listo para liberar, si requiere ajustes, etc.]
+
+---
+
+**Generado**: {TIMESTAMP}
+```
 
 ## Resultado final
 
-Entrega:
-- Resumen: 4/4 puntos verificados (o indicar cuáles fallaron).
-- Capturas en el Google Doc, una por punto.
-- Estado de cada punto: VERIFICADO / FALLA / BLOQUEADO.
-- Timestamp de ejecución.
+Entrega en Drive:
+- ✅ Documento de evidencias actualizado (ID 1lbUe1Rn5pADjKb752JqUX-csk5_05o-nb9hd_mNdqss)
+- ✅ Reporte formal de pruebas con todas las pantallas
+- ✅ Resumen ejecutivo con status de los 4 puntos
+- ✅ Timestamp de ejecución
+- ✅ Recomendación de liberación
 
 ---
 
