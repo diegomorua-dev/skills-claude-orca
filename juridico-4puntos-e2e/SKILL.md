@@ -89,7 +89,7 @@ Automatiza las pruebas de los 4 puntos de corrección en CLM Convenios Jurídico
 3. Verifica que el campo de "Representante legal" muestre el nombre del representante capturado en el convenio (antes: guión).
 4. Captura: diálogo de firma autógrafa con representante visible.
 
-## Fase 5 – Generación de reporte y carga de evidencias en Google Drive
+## Fase 5 – Generación de reporte, carga de evidencias en Drive y notificación en Slack
 
 ### 5.1 – Actualizar documento de evidencias
 
@@ -190,15 +190,49 @@ Crea un **documento nuevo en Drive** con estructura:
 **Generado**: {TIMESTAMP}
 ```
 
+### 5.3 – Notificación en Slack
+
+Envía un mensaje en el canal `#qa-juridico-dev` (o el que configures) con:
+
+```
+🤖 **Pruebas Jurídico DEV — Resultados Automatizados**
+
+Fecha: {YYYY-MM-DD HH:MM AM/PM}
+Ambiente: DEV
+
+**Estado General**: {✅ LISTO / ⚠️ LISTO CON OBSERVACIONES / ❌ NO LISTO}
+
+**Resultados de los 4 puntos**:
+• Punto 1 (Rechazo + correo): {✅ VERIFICADO / ❌ FALLA / 🚫 BLOQUEADO}
+• Punto 2 (Firmas "Sin agentes"): {✅ VERIFICADO / ❌ FALLA / 🚫 BLOQUEADO}
+• Punto 3 (Firma autógrafa): {✅ VERIFICADO / ❌ FALLA / 🚫 BLOQUEADO}
+• Punto 4 (Fecha inválida): {✅ VERIFICADO / ❌ FALLA / 🚫 BLOQUEADO}
+
+**Documentos**:
+📄 <URL_EVIDENCIAS | Documento de Evidencias>
+📊 <URL_REPORTE | Reporte Formal de Pruebas>
+
+**Recomendación**: {Descripción breve}
+
+Ejecutado por: Jurídico-4Puntos-E2E Skill
+```
+
+**Configuración**:
+- Canal: `#qa-juridico-dev` (editable)
+- Destinatario: Equipo QA, PM, Líderes técnicos
+- Trigger: Automático al terminar la ejecución
+
 ## Resultado final
 
-Entrega en Drive:
-- ✅ Documento de evidencias actualizado (ID 1lbUe1Rn5pADjKb752JqUX-csk5_05o-nb9hd_mNdqss)
-- ✅ Reporte formal de pruebas con todas las pantallas
+Entrega automatizada:
+- ✅ Documento de evidencias actualizado en Drive (ID 1lbUe1Rn5pADjKb752JqUX-csk5_05o-nb9hd_mNdqss)
+- ✅ Reporte formal de pruebas en Drive con todas las pantallas
 - ✅ Resumen ejecutivo con status de los 4 puntos
 - ✅ Timestamp de ejecución
 - ✅ Recomendación de liberación
+- ✅ Mensaje en Slack con links y resumen
 
 ---
 
 **Ejecuta esta skill a las 8:00 AM (America/Mexico_City) cada día de prueba.**
+**El equipo recibe notificación automática en Slack con resultados y links.**
