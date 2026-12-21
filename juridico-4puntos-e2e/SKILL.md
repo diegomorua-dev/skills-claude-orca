@@ -190,9 +190,9 @@ Crea un **documento nuevo en Drive** con estructura:
 **Generado**: {TIMESTAMP}
 ```
 
-### 5.3 – Notificación en Slack
+### 5.3 – Notificación en Slack (DM privado)
 
-Envía un mensaje en el canal `#qa-juridico-dev` (o el que configures) con:
+Envía un mensaje directo a **@diego.morua** en Slack con:
 
 ```
 🤖 **Pruebas Jurídico DEV — Resultados Automatizados**
@@ -218,9 +218,8 @@ Ejecutado por: Jurídico-4Puntos-E2E Skill
 ```
 
 **Configuración**:
-- Canal: `#qa-juridico-dev` (editable)
-- Destinatario: Equipo QA, PM, Líderes técnicos
-- Trigger: Automático al terminar la ejecución
+- Destinatario: **DM privado a @diego.morua** (solo tú recibe)
+- Trigger: Automático al terminar la ejecución de los 4 puntos
 
 ## Resultado final
 
